@@ -16,12 +16,25 @@ from flask import (
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", os.urandom(24))
 
+
+def get_env_value(name, *, remove_all_spaces=False):
+    value = os.environ.get(name)
+    if value is None:
+        return None
+
+    cleaned = value.strip()
+    if remove_all_spaces:
+        cleaned = cleaned.replace(" ", "")
+
+    return cleaned or None
+
+
 # ── SMTP Configuration (Gmail + App Password) ──────────────────────────
 SMTP_SERVER = "smtp.gmail.com"
 SMTP_PORT = 587
-SMTP_EMAIL = os.environ.get("SMTP_EMAIL")
-SMTP_PASSWORD = os.environ.get("SMTP_PASSWORD")
-NOTIFY_EMAIL = os.environ.get("NOTIFY_EMAIL", SMTP_EMAIL)
+SMTP_EMAIL = get_env_value("SMTP_EMAIL")
+SMTP_PASSWORD = get_env_value("SMTP_PASSWORD", remove_all_spaces=True)
+NOTIFY_EMAIL = get_env_value("NOTIFY_EMAIL") or SMTP_EMAIL
 
 PASSCODE = "Dudu"
 
@@ -205,7 +218,7 @@ def rsvp():
             if attending:
                 send_guest_details(name, email)
         except Exception as e:
-            app.logger.error("Email send failed: %s", e)
+            app.logger.exception("Email send failed: %s", e)
             flash(
                 "Your RSVP was noted but we had trouble sending the "
                 "confirmation email. We'll follow up with you directly!",
