@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RSVP — Tianyang &amp; Hungyu</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YcnS/1WR6zNn36Dg6gGkFpBEaKJEZj5z4kN"
+        crossorigin="anonymous">
+  <style>
+    :root { --gold: #C5975B; --brown: #5C3D2E; --cream: #FFF8F0; }
+
+    body {
+      background: linear-gradient(135deg, var(--cream) 0%, #f3e8da 100%);
+      font-family: 'Georgia', serif;
+      min-height: 100vh;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 3.5rem 1rem 2rem;
+    }
+    .hero h1 {
+      font-size: 2rem;
+      color: var(--brown);
+      margin-bottom: .5rem;
+    }
+    .hero .divider {
+      width: 60px;
+      height: 3px;
+      background: var(--gold);
+      margin: .75rem auto 1rem;
+      border-radius: 2px;
+    }
+    .hero p {
+      max-width: 560px;
+      margin: 0 auto;
+      color: #5a5a5a;
+      font-size: 1.05rem;
+      line-height: 1.65;
+    }
+    .detail-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .6rem;
+      margin-top: 1.25rem;
+    }
+    .detail-badges .badge-item {
+      background: #fff;
+      border: 1px solid #e4d5c3;
+      border-radius: 2rem;
+      padding: .45rem 1rem;
+      font-size: .88rem;
+      color: var(--brown);
+    }
+
+    .form-card {
+      max-width: 540px;
+      margin: 0 auto 3rem;
+      border: none;
+      border-radius: 1.25rem;
+      box-shadow: 0 10px 35px rgba(92,61,46,.12);
+      overflow: hidden;
+    }
+    .form-card .card-header {
+      background: var(--brown);
+      color: #fff;
+      text-align: center;
+      padding: 1rem;
+      font-size: 1.15rem;
+      letter-spacing: .03em;
+    }
+    .form-card .card-body { padding: 2rem; background: #fff; }
+
+    .form-control:focus, .form-select:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 .2rem rgba(197,151,91,.25);
+    }
+
+    .form-check-input:checked {
+      background-color: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #fff;
+      border: none;
+      font-weight: 600;
+      letter-spacing: .03em;
+    }
+    .btn-gold:hover { background: var(--brown); color: #fff; }
+
+    label { color: var(--brown); font-weight: 600; }
+  </style>
+</head>
+<body>
+
+<!-- ── Hero ─────────────────────────────────── -->
+<section class="hero">
+  <h1>Tianyang &amp; Hungyu's<br>Post-Wedding Celebration!</h1>
+  <div class="divider"></div>
+  <p>
+    We are hosting a <strong>whole roasted lamb party</strong> on
+    <strong>{{ event.date }}</strong> in the DMV area to celebrate our
+    marriage. We'd love for you to join us!
+  </p>
+  <div class="detail-badges">
+    <span class="badge-item">🗓️ {{ event.date }}</span>
+    <span class="badge-item">🕔 {{ event.time }}</span>
+    <span class="badge-item">📍24400 Old Hundred Road, Dickerson, MD 20842</span>
+  </div>
+</section>
+
+<!-- ── RSVP Form ───────────────────────────── -->
+<div class="form-card card mx-3">
+  <div class="card-header">RSVP</div>
+  <div class="card-body">
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="alert alert-{{ category }} py-2 small" role="alert">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('rsvp') }}">
+
+      <!-- Name -->
+      <div class="mb-3">
+        <label for="name" class="form-label">Name</label>
+        <input type="text" id="name" name="name" class="form-control"
+               placeholder="Your full name" required>
+      </div>
+
+      <!-- Email -->
+      <div class="mb-3">
+        <label for="email" class="form-label">Email Address</label>
+        <input type="email" id="email" name="email" class="form-control"
+               placeholder="you@example.com" required>
+      </div>
+
+      <!-- Number of Guests -->
+      <div class="mb-3">
+        <label for="guests" class="form-label">Number of Guests (including yourself)</label>
+        <select id="guests" name="guests" class="form-select" required>
+          <option value="1" selected>1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+          <option value="6">6</option>
+        </select>
+      </div>
+
+      <!-- Attending -->
+      <div class="mb-4">
+        <label class="form-label d-block">Will you be attending?</label>
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="radio" name="attending"
+                 id="attendYes" value="yes" required checked>
+          <label class="form-check-label" for="attendYes" style="font-weight:normal;">Yes</label>
+        </div>
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="radio" name="attending"
+                 id="attendNo" value="no" required>
+          <label class="form-check-label" for="attendNo" style="font-weight:normal;">No</label>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-gold w-100 btn-lg">Submit RSVP</button>
+    </form>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+</body>
+</html>

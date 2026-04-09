@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thank You — Tianyang &amp; Hungyu</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YcnS/1WR6zNn36Dg6gGkFpBEaKJEZj5z4kN"
+        crossorigin="anonymous">
+  <style>
+    :root { --gold: #C5975B; --brown: #5C3D2E; --cream: #FFF8F0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--cream) 0%, #f3e8da 100%);
+      font-family: 'Georgia', serif;
+    }
+
+    .ty-card {
+      max-width: 480px;
+      width: 100%;
+      border: none;
+      border-radius: 1.25rem;
+      box-shadow: 0 12px 40px rgba(92,61,46,.15);
+      text-align: center;
+      padding: 2.5rem 2rem;
+      background: #fff;
+    }
+
+    .ty-card .emoji { font-size: 3rem; margin-bottom: .75rem; }
+
+    .ty-card h1 {
+      font-size: 1.6rem;
+      color: var(--brown);
+      margin-bottom: .5rem;
+    }
+
+    .ty-card p { color: #666; line-height: 1.6; }
+
+    .btn-outline-gold {
+      border: 2px solid var(--gold);
+      color: var(--gold);
+      font-weight: 600;
+      border-radius: .5rem;
+    }
+    .btn-outline-gold:hover { background: var(--gold); color: #fff; }
+  </style>
+</head>
+<body>
+
+<div class="ty-card mx-3">
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+      <div class="alert alert-{{ category }} py-2 small" role="alert">{{ message }}</div>
+    {% endfor %}
+  {% endwith %}
+
+  {% if attending %}
+    <div class="emoji">🎉</div>
+    <h1>Thank You, {{ name }}!</h1>
+    <p>
+      We're thrilled you'll be joining us! A confirmation email with all the
+      details (restaurant, address, parking&nbsp;&amp; time) has been sent to
+      your inbox.
+    </p>
+    <p class="text-muted small">Don't see it? Check your spam folder.</p>
+  {% else %}
+    <div class="emoji">💛</div>
+    <h1>Thank You, {{ name }}!</h1>
+    <p>
+      We're sorry you can't make it, but we truly appreciate you letting us
+      know. You'll be missed!
+    </p>
+  {% endif %}
+
+  <a href="{{ url_for('rsvp') }}" class="btn btn-outline-gold mt-3">Back to RSVP Page</a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+</body>
+</html>
